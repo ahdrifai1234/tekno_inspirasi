@@ -22,7 +22,12 @@ class AuthController extends BaseController
         $admin = $model->where('username', $username)->first();
         
         if ($admin) {
-            if (password_verify($password, $admin['password'])) {
+
+            // Generate hash menggunakan algoritma default yang aman (Bcrypt)
+            // $passwordh1 = password_hash($passwordPolos, PASSWORD_DEFAULT);
+
+            $passwordVerified = password_verify($password, $admin['password']);
+            if ($passwordVerified) {
                 $session->set([
                     'id' => $admin['id'],
                     'username' => $admin['username'],

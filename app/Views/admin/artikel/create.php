@@ -1,14 +1,7 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Tambah Artikel - TeknoInspirasi</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Summernote CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.css" rel="stylesheet">
-</head>
-<body>
-    <div class="container mt-4 mb-5">
+<?= $this->extend('admin/template'); ?>
+
+<?= $this->section('content'); ?>
+
         <h2>Tambah Artikel Baru</h2>
         
         <?php if(session()->get('errors')): ?>
@@ -37,7 +30,7 @@
             </div>
             <div class="mb-3">
                 <label>Penulis</label>
-                <input type="text" name="penulis" class="form-control" value="<?= old('penulis'); ?>" required>
+                <input type="text" name="penulis" class="form-control" value="<?= old('penulis'); ?>">
             </div>
             <div class="mb-3">
                 <label>Isi Artikel</label>
@@ -50,18 +43,5 @@
             <button type="submit" class="btn btn-success">Simpan</button>
             <a href="/admin/artikel" class="btn btn-secondary">Kembali</a>
         </form>
-    </div>
 
-    <!-- Script jQuery & Summernote -->
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>
-    <script>
-        $('#summernote').summernote({
-            placeholder: 'Tulis isi artikel teknologi di sini...',
-            tabsize: 2,
-            height: 300
-        });
-    </script>
-</body>
-</html>
+<?= $this->endSection(); ?>

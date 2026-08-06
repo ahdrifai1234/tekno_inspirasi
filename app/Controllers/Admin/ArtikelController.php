@@ -55,7 +55,7 @@ class ArtikelController extends BaseController
         // Proses Upload Gambar
         $fileGambar = $this->request->getFile('gambar');
         $namaGambar = $fileGambar->getRandomName();
-        $fileGambar->move('uploads/artikel', $namaGambar);
+        $fileGambar->move('uploads/artikel/thumbnail', $namaGambar);
 
         $this->artikelModel->save([
             'judul' => $this->request->getVar('judul'),
@@ -84,11 +84,22 @@ class ArtikelController extends BaseController
     {
         if (!session()->get('logged_in')) return redirect()->to('/login');
 
+        $rules = [
+            'judul' => 'required|min_length[10]',
+            'kategori_id' => 'required',
+            'penulis' => 'required|min_length[3]',
+            'isi_artikel' => 'required'
+        ];
+
+        if (!$this->validate($rules)) {
+            return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
+        }
+
         $fileGambar = $this->request->getFile('gambar');
         
         if ($fileGambar->isValid() && !$fileGambar->hasMoved()) {
             $namaGambar = $fileGambar->getRandomName();
-            $fileGambar->move('uploads/artikel', $namaGambar);
+            $fileGambar->move('uploads/artikel/thumbnail', $namaGambar);
             
             // Hapus gambar lama
             $lama = $this->artikelModel->find($id);
